@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>InAmigos Foundation — Website Feature Design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2563EB;
+    --blue-dark:#1D4ED8;
+    --green:#22C55E;
+    --orange:#F97316;
+    --bg:#F8FAFC;
+    --text:#1F2937;
+    --text-soft:#5B6472;
+    --card:#FFFFFF;
+    --line:#E4E9F0;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.5;
+  }
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif;}
+  img{max-width:100%;display:block;}
+  .frame{max-width:1440px;margin:0 auto;background:var(--bg);}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:13px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--blue);
+    background:#EAF0FE;padding:6px 14px;border-radius:999px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 64px;background:#fff;border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:10;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:20px;}
+  .logo-mark{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;
+  }
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav a{text-decoration:none;color:var(--text);font-weight:500;font-size:15px;}
+  nav a.active{color:var(--blue);font-weight:600;}
+  .header-cta{
+    background:var(--orange);color:#fff;border:none;padding:11px 22px;
+    border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 64px 96px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(37,99,235,.10), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(34,197,94,.12), transparent 50%),
+      #fff;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .eyebrow{margin-bottom:22px;}
+  .hero h1{
+    font-size:52px;font-weight:800;max-width:800px;margin:0 auto 20px;
+    line-height:1.15;letter-spacing:-0.01em;
+  }
+  .hero h1 span{color:var(--blue);}
+  .hero p{color:var(--text-soft);max-width:560px;margin:0 auto 34px;font-size:17px;}
+  .hero-ctas{display:flex;gap:16px;justify-content:center;}
+  .btn{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:15px;
+    padding:14px 28px;border-radius:10px;border:none;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 20px -8px rgba(249,115,22,.55);}
+  .btn-outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{padding:80px 64px;border-bottom:1px solid var(--line);}
+  .block-head{max-width:640px;margin:0 auto 44px;text-align:center;}
+  .block-head h2{font-size:32px;font-weight:700;margin:14px 0 12px;}
+  .block-head p{color:var(--text-soft);font-size:15.5px;}
+  .note{
+    max-width:640px;margin:36px auto 0;text-align:center;
+    background:#EFFAF3;border:1px solid #CDEEDA;color:#166534;
+    padding:14px 20px;border-radius:12px;font-size:14px;font-weight:500;
+  }
+  .note.blue{background:#EAF0FE;border-color:#CBDCFB;color:var(--blue-dark);}
+  .note.orange{background:#FFF1E6;border-color:#FCDBBB;color:#9A3B12;}
+
+  /* ---------- DONATIONS ---------- */
+  .donate-wrap{
+    max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;
+    gap:40px;align-items:stretch;
+  }
+  .donate-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px;
+  }
+  .donate-card h3{font-size:18px;margin-bottom:6px;}
+  .feature-list{list-style:none;margin-top:18px;}
+  .feature-list li{
+    display:flex;gap:12px;align-items:flex-start;padding:12px 0;
+    border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--text-soft);
+  }
+  .feature-list li:last-child{border-bottom:none;}
+  .dot{
+    width:22px;height:22px;border-radius:7px;background:#EAF0FE;color:var(--blue);
+    display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:1px;
+  }
+  .progress-card{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#2563EB,#1D4ED8);color:#fff;}
+  .progress-card .amount{font-size:34px;font-weight:800;font-family:'Poppins',sans-serif;}
+  .progress-card .goal{opacity:.8;font-size:13.5px;margin-bottom:16px;}
+  .bar-track{background:rgba(255,255,255,.25);height:10px;border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .bar-fill{background:var(--green);height:100%;border-radius:99px;}
+  .pay-icons{display:flex;gap:10px;margin-top:24px;}
+  .pay-icons span{
+    background:rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;
+  }
+
+  /* ---------- VOLUNTEER FORM ---------- */
+  .form-wrap{
+    max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:40px;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text-soft);}
+  .field input, .field select{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:9px;
+    font-family:'Inter',sans-serif;font-size:14px;background:#FBFCFE;color:var(--text);
+  }
+  .form-submit{
+    width:100%;margin-top:8px;background:var(--green);color:#fff;padding:14px;
+    border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;
+  }
+
+  /* ---------- IMPACT DASHBOARD ---------- */
+  .stat-grid{
+    max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  }
+  .stat-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 20px;text-align:center;
+  }
+  .stat-card .icon{font-size:28px;margin-bottom:10px;}
+  .stat-card .num{font-family:'Poppins',sans-serif;font-weight:800;font-size:26px;color:var(--blue);}
+  .stat-card .lbl{font-size:13px;color:var(--text-soft);margin-top:4px;}
+  .before-after{
+    max-width:1100px;margin:44px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;
+  }
+  .ba-block{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);}
+  .ba-img{
+    height:200px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;
+  }
+  .ba-img.before{background:repeating-linear-gradient(135deg,#94A3B8,#94A3B8 12px,#A9B4C4 12px,#A9B4C4 24px);}
+  .ba-img.after{background:linear-gradient(135deg,var(--green),#16A34A);}
+  .ba-cap{padding:14px 18px;font-size:13px;color:var(--text-soft);font-weight:500;}
+
+  /* ---------- CAMPAIGNS ---------- */
+  .campaign-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .camp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .camp-banner{height:110px;}
+  .camp-banner.c1{background:linear-gradient(135deg,#F97316,#FB923C);}
+  .camp-banner.c2{background:linear-gradient(135deg,#2563EB,#3B82F6);}
+  .camp-banner.c3{background:linear-gradient(135deg,#22C55E,#4ADE80);}
+  .camp-body{padding:22px;}
+  .camp-body h4{font-size:16.5px;margin-bottom:14px;}
+  .camp-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-soft);margin-bottom:6px;}
+  .camp-meta b{color:var(--text);}
+  .camp-bar{background:#EDF1F6;height:8px;border-radius:99px;overflow:hidden;margin-bottom:6px;}
+  .camp-bar span{display:block;height:100%;border-radius:99px;}
+  .camp-pct{font-size:12px;font-weight:700;color:var(--blue);}
+  .view-all{
+    display:block;margin:40px auto 0;text-align:center;width:fit-content;
+    background:transparent;border:1.5px solid var(--blue);color:var(--blue);
+    padding:12px 26px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;font-family:'Inter',sans-serif;
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+  .stars{color:var(--orange);letter-spacing:2px;margin-bottom:14px;font-size:14px;}
+  .testi-quote{font-size:14.5px;color:var(--text-soft);font-style:italic;margin-bottom:20px;min-height:60px;}
+  .testi-person{display:flex;align-items:center;gap:12px;}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-family:'Poppins',sans-serif;font-size:14px;
+  }
+  .a1{background:var(--blue);} .a2{background:var(--green);} .a3{background:var(--orange);}
+  .testi-person .name{font-weight:600;font-size:14px;}
+  .testi-person .role{font-size:12px;color:var(--text-soft);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#111827;color:#CBD5E1;padding:56px 64px 28px;}
+  .foot-grid{
+    max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;
+    padding-bottom:36px;border-bottom:1px solid #1F2A3A;
+  }
+  .foot-grid h4{color:#fff;font-size:15px;margin-bottom:16px;}
+  .foot-grid p, .foot-grid a{color:#9AA6B8;font-size:13.5px;text-decoration:none;line-height:2;display:block;}
+  .foot-logo{display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;color:#fff;margin-bottom:14px;}
+  .social-row{display:flex;gap:10px;margin-top:8px;}
+  .social-row span{
+    width:34px;height:34px;border-radius:50%;background:#1F2A3A;display:flex;align-items:center;
+    justify-content:center;font-size:14px;color:#fff;
+  }
+  .newsletter{display:flex;gap:8px;margin-top:10px;}
+  .newsletter input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid #1F2A3A;background:#0B1220;color:#fff;font-size:13px;}
+  .newsletter button{background:var(--green);border:none;color:#fff;padding:0 16px;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;}
+  .copyright{max-width:1200px;margin:20px auto 0;text-align:center;font-size:12.5px;color:#7C8AA0;}
+
+  @media (max-width: 900px){
+    header, .hero, section.block, footer{padding-left:24px;padding-right:24px;}
+    nav ul{display:none;}
+    .donate-wrap, .form-row, .stat-grid, .before-after, .campaign-grid, .testi-grid, .foot-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:34px;}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo"><span class="logo-mark">IF</span> InAmigos Foundation</div>
+    <nav><ul>
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Programs</a></li>
+      <li><a href="#">Volunteer</a></li>
+      <li><a href="#">Donate</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul></nav>
+    <button class="header-cta">Donate Now</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">● InAmigos Foundation</span>
+    <h1>Together We Can Create <span>Lasting Change.</span></h1>
+    <p>A redesigned homepage concept built around five features that turn visitors into donors and donors into volunteers.</p>
+    <div class="hero-ctas">
+      <a href="#donate" class="btn btn-primary">💝 Donate Now</a>
+      <a href="#volunteer" class="btn btn-outline">🤝 Become a Volunteer</a>
+    </div>
+  </section>
+
+  <!-- SECTION 1 — DONATIONS -->
+  <section class="block" id="donate">
+    <div class="block-head">
+      <span class="eyebrow">Feature 01</span>
+      <h2>💝 Secure Online Donations</h2>
+      <p>One-time & monthly donations, multiple payment options, a live progress bar, and instant tax receipts.</p>
+    </div>
+    <div class="donate-wrap">
+      <div class="donate-card">
+        <h3>How it works</h3>
+        <ul class="feature-list">
+          <li><span class="dot">↻</span>One-time & Monthly Donations — choose a single gift or a recurring plan</li>
+          <li><span class="dot">💳</span>Multiple Payment Options — UPI, cards, net banking, wallets</li>
+          <li><span class="dot">📊</span>Donation Progress Bar — see the campaign fill up in real time</li>
+          <li><span class="dot">🧾</span>Tax Receipt Generation — auto-emailed under 80G, instantly</li>
+        </ul>
+      </div>
+      <div class="donate-card progress-card">
+        <div class="goal">Education for Every Child</div>
+        <div class="amount">₹2,40,000 raised</div>
+        <div class="goal">of ₹5,00,000 goal</div>
+        <div class="bar-track"><div class="bar-fill" style="width:48%"></div></div>
+        <div style="font-size:12.5px;opacity:.85;">48% funded · 312 donors</div>
+        <div class="pay-icons"><span>UPI</span><span>Cards</span><span>Net Banking</span><span>Wallets</span></div>
+      </div>
+    </div>
+    <div class="note blue">Makes donating quick, transparent, and trustworthy.</div>
+  </section>
+
+  <!-- SECTION 2 — VOLUNTEER -->
+  <section class="block" id="volunteer">
+    <div class="block-head">
+      <span class="eyebrow">Feature 02</span>
+      <h2>🤝 Volunteer Registration</h2>
+      <p>A short application form that turns interest into action in under two minutes.</p>
+    </div>
+    <div class="form-wrap">
+      <div class="form-row">
+        <div class="field"><label>Name</label><input placeholder="Your full name"></div>
+        <div class="field"><label>Phone</label><input placeholder="+91 00000 00000"></div>
+      </div>
+      <div class="form-row">
+        <div class="field" style="grid-column:1/-1"><label>Email</label><input placeholder="you@email.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Skills</label><select><option>Teaching</option><option>Design</option><option>Fundraising</option><option>Event Support</option></select></div>
+        <div class="field"><label>Availability</label><select><option>Weekends</option><option>Weekdays</option><option>Remote only</option></select></div>
+      </div>
+      <button class="form-submit">Submit Application</button>
+    </div>
+    <div class="note">Encourages more people to join the organization's mission.</div>
+  </section>
+
+  <!-- SECTION 3 — IMPACT DASHBOARD -->
+  <section class="block">
+    <div class="block-head">
+      <span class="eyebrow">Feature 03</span>
+      <h2>📈 Impact Dashboard</h2>
+      <p>Live numbers and visual proof of the work being done on the ground.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="icon">👨‍👩‍👧‍👦</div><div class="num">15,000+</div><div class="lbl">Lives Impacted</div></div>
+      <div class="stat-card"><div class="icon">📚</div><div class="num">250+</div><div class="lbl">Education Programs</div></div>
+      <div class="stat-card"><div class="icon">❤️</div><div class="num">500+</div><div class="lbl">Active Volunteers</div></div>
+      <div class="stat-card"><div class="icon">🌳</div><div class="num">120</div><div class="lbl">Community Projects</div></div>
+    </div>
+    <div class="before-after">
+      <div class="ba-block">
+        <div class="ba-img before">BEFORE</div>
+        <div class="ba-cap">Community learning space, 2023 — before renovation support</div>
+      </div>
+      <div class="ba-block">
+        <div class="ba-img after">AFTER</div>
+        <div class="ba-cap">Same space, 2025 — rebuilt with donor & volunteer support</div>
+      </div>
+    </div>
+    <div class="note">Shows transparency and builds credibility.</div>
+  </section>
+
+  <!-- SECTION 4 — CAMPAIGNS -->
+  <section class="block">
+    <div class="block-head">
+      <span class="eyebrow">Feature 04</span>
+      <h2>🌍 Active Campaigns</h2>
+      <p>Ongoing initiatives visitors can support directly, with live progress toward each goal.</p>
+    </div>
+    <div class="campaign-grid">
+      <div class="camp-card">
+        <div class="camp-banner c1"></div>
+        <div class="camp-body">
+          <h4>Food Drive</h4>
+          <div class="camp-meta">Goal <b>₹2,00,000</b><span class="camp-pct">72%</span></div>
+          <div class="camp-bar"><span style="width:72%;background:var(--orange)"></span></div>
+        </div>
+      </div>
+      <div class="camp-card">
+        <div class="camp-banner c2"></div>
+        <div class="camp-body">
+          <h4>Education for Every Child</h4>
+          <div class="camp-meta">Goal <b>₹5,00,000</b><span class="camp-pct">48%</span></div>
+          <div class="camp-bar"><span style="width:48%;background:var(--blue)"></span></div>
+        </div>
+      </div>
+      <div class="camp-card">
+        <div class="camp-banner c3"></div>
+        <div class="camp-body">
+          <h4>Tree Plantation</h4>
+          <div class="camp-meta">Goal <b>₹1,00,000</b><span class="camp-pct">90%</span></div>
+          <div class="camp-bar"><span style="width:90%;background:var(--green)"></span></div>
+        </div>
+      </div>
+    </div>
+    <button class="view-all">View All Campaigns</button>
+    <div class="note orange">Helps visitors support ongoing initiatives.</div>
+  </section>
+
+  <!-- SECTION 5 — TESTIMONIALS -->
+  <section class="block">
+    <div class="block-head">
+      <span class="eyebrow">Feature 05</span>
+      <h2>⭐ Testimonials</h2>
+      <p>Real voices from volunteers and donors, building trust for people who haven't joined yet.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"Volunteering with InAmigos completely changed my perspective."</div>
+        <div class="testi-person"><span class="avatar a1">R</span><div><div class="name">Rahul</div><div class="role">Volunteer</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"Transparent donations and genuine impact."</div>
+        <div class="testi-person"><span class="avatar a2">P</span><div><div class="name">Priya</div><div class="role">Donor</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"One of the best NGOs to work with."</div>
+        <div class="testi-person"><span class="avatar a3">A</span><div><div class="name">Arjun</div><div class="role">Partner Organization</div></div></div>
+      </div>
+    </div>
+    <div class="note">Builds trust among new donors and volunteers.</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="logo-mark">IF</span>InAmigos Foundation</div>
+        <p>Working toward lasting, transparent change — one community at a time.</p>
+        <div class="social-row"><span>f</span><span>in</span><span>ig</span><span>x</span></div>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="#">hello@inamigos.org</a>
+        <a href="#">+91 90000 00000</a>
+        <a href="#">Hyderabad, India</a>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#">Programs</a>
+        <a href="#">Volunteer</a>
+        <a href="#">Donate</a>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p>Monthly updates on our impact.</p>
+        <div class="newsletter"><input placeholder="Your email"><button>Join</button></div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 InAmigos Foundation. All rights reserved.</div>
+  </footer>
+
+</div>
+</body>
+</html>
